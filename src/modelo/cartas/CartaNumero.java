@@ -2,31 +2,16 @@ package modelo.cartas;
 
 import modelo.base.Cor;
 import modelo.base.MotorJogo;
-
-/**
- * Classe que representa uma carta numérica convencional do jogo UNO.
- * Utiliza o conceito de herança ao estender a superclasse abstrata Carta, tornando-se uma subclasse[cite: 7].
- */
+ // * Classe que representa uma carta numérica convencional do jogo UNO.
 public class CartaNumero extends Carta {
+    private int numero;     // private: só pode ser acessado pela própria classe
 
-    // O modificador private garante o encapsulamento, tornando este atributo
-    // acessível apenas dentro da própria classe CartaNumero[cite: 6].
-    private int numero;
-
-    /**
-     * Construtor da subclasse CartaNumero.
-     * Futuramente: Deve utilizar a palavra-chave 'super' para invocar o construtor
-     * da superclasse e inicializar a 'cor' herdada, além de inicializar o atributo específico 'numero'[cite: 7].
-     */
     public CartaNumero(Cor cor, int numero) {
-        super(cor); // Chama o construtor da classe mãe[cite: 7]
+        super(cor);         // super: chama o construtor cor da classe Carta
         this.numero = numero;
     }
 
-    /**
-     * Método acessor público para retornar o número da carta.
-     * O uso de métodos acessores (get/set) evita a exposição de campos públicos e mantém a boa prática do controle de visibilidade mínima necessária[cite: 6].
-     */
+     // * Método para deixar público o número da carta.
     public int getNumero() {
         return this.numero;
     }
@@ -40,6 +25,6 @@ public class CartaNumero extends Carta {
      */
     @Override
     public void aplicarEfeito(MotorJogo jogo) {
-
+        jogo.avancarTurno();
     }
 }

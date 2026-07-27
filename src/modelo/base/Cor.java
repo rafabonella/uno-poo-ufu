@@ -1,10 +1,7 @@
 package modelo.base;
 
-/**
- * Enumeração que define as cores válidas para as cartas do jogo UNO[cite: 1, 3].
- * O uso de enum restringe os valores possíveis, aumentando a segurança do código
- * e evitando erros de digitação ao validar as jogadas[cite: 3].
- */
+// * Enumeração que define as cores válidas
+
 public enum Cor {
     VERMELHO,
     AMARELO,

@@ -1,8 +1,7 @@
 package modelo.base;
 
-/**
- * Enumeração que define os tipos de ações das cartas do jogo UNO[cite: 3].
- */
+ // * Enumeração que define as acoes válidas
+
 public enum TipoAcao {
     PULAR,
     INVERTER,

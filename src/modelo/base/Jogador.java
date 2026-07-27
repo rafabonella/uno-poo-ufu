@@ -3,77 +3,47 @@ package modelo.base;
 import modelo.cartas.Carta;
 import java.util.List;
 import java.util.ArrayList;
-
-/**
- * Classe que representa a entidade Jogador.
- * Um objeto desta classe encapsula o estado (nome, cartas na mão) e
- * o comportamento associado a um jogador durante a partida[cite: 3].
- */
+// * Classe que representa a entidade Jogador.
 public class Jogador {
-
     private String nome;
-
-    // O uso de Generics garante em tempo de compilação que esta lista
-    // só aceitará objetos restritos ao tipo Carta, aumentando a segurança do código[cite: 11].
     private List<Carta> mao;
-
     private boolean disseUno;
 
-    /**
-     * Construtor da classe.
-     * Futuramente: Deve inicializar a variável 'nome', instanciar a lista
-     * vazia para a 'mao' e definir 'disseUno' como false.
-     */
     public Jogador(String nome) {
-
+        this.nome = nome;
+        this.mao = new ArrayList<>();
+        this.disseUno = false;
     }
 
-    /**
-     * Método para adicionar uma carta comprada ou recebida à mão do jogador.
-     * Futuramente: Deve adicionar a carta informada no parâmetro à lista 'mao'.
-     */
+     // * Método para adicionar uma carta comprada ou recebida à mão do jogador.
     public void adicionarCarta(Carta c) {
-
+        mao.add(c);
     }
 
-    /**
-     * Método para remover uma carta específica da mão do jogador após um descarte válido.
-     * Futuramente: Deve buscar e remover a carta informada da lista 'mao'.
-     */
+     // * Método para remover uma carta específica da mão do jogador após um descarte válido.
     public void removerCarta(Carta c) {
-
+        mao.remove(c);
     }
 
-    /**
-     * Método acessor para retornar as cartas atuais da mão do jogador.
-     * O uso de métodos acessores (get) evita a exposição pública do atributo,
-     * mantendo a boa prática do controle de visibilidade mínima necessária[cite: 6].
-     */
+     // * Método acessor para retornar as cartas atuais da mão do jogador.
     public List<Carta> getMao() {
-        return null;
+        return mao;
     }
 
-    /**
-     * Método para consultar o número de cartas restantes.
-     * Futuramente: Deve retornar o tamanho atual da lista 'mao'.
-     */
+     // * Método para consultar o número de cartas restantes.
     public int getQuantidadeCartas() {
-        return 0;
+        return mao.size();
     }
 
-    /**
-     * Método acionado quando o jogador clica no botão para declarar UNO.
-     * Futuramente: Deve alterar a variável de instância 'disseUno' para true.
-     */
+     // * Método acionado quando o jogador clica no botão para declarar UNO.
     public void gritarUno() {
-
+        this.disseUno = true;
     }
 
-    /**
-     * Método para aplicar penalidades (ex: não disse UNO ou sofreu um +2/+4).
-     * Futuramente: Deve receber uma lista de cartas do motor do jogo e adicioná-las à mão.
-     */
+     // * Método para aplicar penalidades (ex: não disse UNO ou sofreu um +2/+4).
     public void penalizar(List<Carta> cartasCompradas) {
-
+        for (Carta c : cartasCompradas) {
+            mao.add(c);
+        }
     }
 }

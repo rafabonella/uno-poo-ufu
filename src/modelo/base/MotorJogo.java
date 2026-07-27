@@ -3,6 +3,8 @@ package modelo.base;
 import modelo.baralhos.Baralho;
 import modelo.cartas.Carta;
 import excecoes.JogadaInvalidaException;
+
+import java.util.ArrayList;
 import java.util.List;
 /**
  * Classe responsável por gerenciar as regras de negócio, os jogadores e o estado da partida.
@@ -101,5 +103,32 @@ public class MotorJogo {
      */
     public boolean verificarVitoria() {
         return false;
+    }
+
+    // * Método para verificar o indice do proximo jogador.
+    public Jogador getProximoJogador() {
+        int proximoJogador;
+        if (sentidoHorario == true) {               // se o sentido for horario
+            proximoJogador = indiceJogadorAtual + 1;            // o indice do proximo jogador sera o atual + 1
+            if (indiceJogadorAtual + 1 == jogadores.size()) {       // se o indice do proximo jogador for igual ao tamanho da lista de jogadores
+                proximoJogador = 0;                     // o proximo jogador é o primeiro da lista, portanto indice 0
+            }
+        } else {                                   // se o sentido for anti-horario
+            proximoJogador = indiceJogadorAtual - 1;            // o indice do proximo jogador sera o atual - 1
+            if (indiceJogadorAtual - 1 < 0) {                           // se o indice do proximo jogador for negativo, quer dizer que ja passou pelo primeiro jogador
+                proximoJogador = jogadores.size() - 1;          // o proximo jogador é o ultimo da lista de jogadores
+            }
+        }
+        return proximoJogador;
+    }
+
+    // * Método para aplicar a penalidade no jogador.
+    public List<Carta> entregarCartas(int quantidade) {      // quantidade: +2 ou +4
+        List<Carta> cartasCompradas = new ArrayList<>();
+        for (int i = 0; i < quantidade + 1; i++) {
+            Carta c = baralho.comprarCarta();          // cada vez que o for roda, compra uma carta do baralho e chama de c
+            cartasCompradas.add(c);                         // adiciona a carta c pra lista de cartas compradas
+        }
+        return cartasCompradas;
     }
 }

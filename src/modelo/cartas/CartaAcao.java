@@ -1,35 +1,24 @@
 package modelo.cartas;
 
 import modelo.base.Cor;
+import modelo.base.Jogador;
 import modelo.base.TipoAcao;
 import modelo.base.MotorJogo;
 
-/**
- * Classe que representa uma carta de ação (Pular, Inverter, +2, Curinga, Curinga +4).
- * Utiliza o conceito de herança ao estender a superclasse abstrata Carta[cite: 7].
- */
+import java.util.List;
+
+// * Classe que representa uma carta especial do jogo UNO.
 public class CartaAcao extends Carta {
+    private TipoAcao acao;         // private: só pode ser acessado pela própria classe
 
-    // O modificador private garante o encapsulamento, tornando este atributo
-    // acessível apenas dentro da própria classe[cite: 6].
-    private TipoAcao acao;
-
-    /**
-     * Construtor da subclasse CartaAcao.
-     * Futuramente: Deve utilizar a palavra-chave 'super' para invocar o construtor
-     * da superclasse e inicializar a 'cor' herdada, além de inicializar a 'acao' específica[cite: 7].
-     */
     public CartaAcao(Cor cor, TipoAcao acao) {
-        super(cor);
+        super(cor);         // super: chama o construtor cor da classe Carta
         this.acao = acao;
     }
 
-    /**
-     * Método acessor para retornar o tipo de ação da carta.
-     * O uso de métodos acessores (get) é uma boa prática para evitar campos públicos[cite: 6].
-     */
+     // * Método para deixar público a acao da carta.
     public TipoAcao getAcao() {
-        return null;
+        return this.acao = acao;
     }
 
     /**
@@ -42,6 +31,32 @@ public class CartaAcao extends Carta {
      */
     @Override
     public void aplicarEfeito(MotorJogo jogo) {
+        switch (getAcao()) {
+            case PULAR:
+                jogo.pularProximo();
+                break;
+            case INVERTER:
+                jogo.reverterSentido();
+                // no motor, o reverter sentido ja pula pro proximo jogador??
+                // se nao, precisa colocar aqui
+                break;
+            case COMPRA_2:
+                Jogador alvo2 = jogo.getProximoJogador();
+                List<Carta> comprarCartas2 = jogo.entregarCartas(2);     // NAO ENTENDI NADAAAAA
+                alvo2.penalizar(comprarCartas2);
+                jogo.pularProximo();
+                break;
+            case CORINGA:
+                // a mudanca de cor sera feita na interface grafica
+                jogo.avancarTurno();
+                break;
+            case CORINGA_MAIS_4:
+                Jogador alvo4 = jogo.getProximoJogador();
+                List<Carta> comprarCartas4 = jogo.entregarCartas(2);     // NAO ENTENDI NADAAAAA
+                alvo4.penalizar(comprarCartas4);
+                jogo.pularProximo();
+                break;
+        }
 
     }
 }

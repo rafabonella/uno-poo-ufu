@@ -1,6 +1,8 @@
 package gui;
 
 import excecoes.JogadaInvalidaException;
+import modelo.base.Cor;
+import modelo.base.Jogador;
 import modelo.base.MotorJogo;
 import modelo.cartas.Carta;
 
@@ -11,41 +13,59 @@ public class ControleFluxo {
     private MotorJogo jogo;
     private InterfaceGraficaSwing gui;
 
-    public ControleFluxo(MotorJogo jogo, InterfaceGraficaSwing gui) {
+    public ControleFluxo(MotorJogo jogo) {
         this.jogo = jogo;
+    }
+
+    // Método para injetar a interface gráfica depois que ela for criada
+    public void setGui(InterfaceGraficaSwing gui) {
         this.gui = gui;
     }
 
     // Metodo para quando o usuário clicar em uma carta da sua mão
+    // Metodo para quando o usuário clicar em uma carta da sua mão
     public void tratarCliqueCarta(Carta c) {
-        try{
-            // Tenta jogar a carta
-            jogo.jogarCarta(null, c); // ATUALIZAR NULL PARA O JOGADOR DEPOIS
+        try {
+            // 1. Descobre quem é o jogador da vez
+            Jogador jogadorAtual = jogo.getJogadorAtual();
 
-            // Jogada bem sucedida, atualiza a mesa
-            gui.atualizarMesa();
+            // Guarda a cor original antes de jogar (para saber se era coringa)
+            Cor corOriginal = c.getCor();
 
-        } catch (JogadaInvalidaException e){
+            // 2. Tenta jogar a carta passando o jogador correto
+            jogo.jogarCarta(jogadorAtual, c);
 
-            // Captura a exceção específica e exibe na interface
+            // 3. SE a carta jogada for um coringa, abre a tela para escolher a cor!
+            if (corOriginal == Cor.ESPECIAL) {
+                Cor novaCor = gui.escolherCorCoringa();
+                c.setCor(novaCor); // Muda a cor da carta que agora está no topo da mesa
+            }
+            if (jogadorAtual.getQuantidadeCartas() == 0) {      // testa se o jogador acabou as cartas antes de jogar
+                gui.exibirVencedor(jogadorAtual.getNome());     // se sim, aparece vitoria e encerra o jogo
+                return;
+            }
+
+            // 4. Atualiza a mesa. Como o motor já avançou o turno lá no aplicarEfeito(),
+            // o getJogadorAtual() agora já é o PRÓXIMO jogador!
+            gui.atualizarMesa(jogo.getJogadorAtual().getMao(), jogo.getCartaTopo());
+
+        } catch (JogadaInvalidaException e) {
             gui.mostrarErro(e.getMessage());
         }
     }
 
     // Metodo para quando o usuário clicar no botão ou na pilha de comprar cartas
     public void tratarCliqueCompra() {
-        // Joga a ação para o motorJogo
-        jogo.comprarCarta(null); // ATUALIZAR JOGADOR DEPOIS
+        // Descobre quem é o jogador da vez
+        Jogador jogadorAtual = jogo.getJogadorAtual();
 
+        // Joga a ação para o motorJogo passando o jogador correto
+        jogo.comprarCarta(jogadorAtual);
         // Atualiza a tela com a nova mão do jogador
-        gui.atualizarMesa();
+        gui.atualizarMesa(jogadorAtual.getMao(), jogo.getCartaTopo());
     }
 
-    /**
-     * Método callback para quando o usuário clicar no botão "Gritar UNO".
-     * Futuramente: Deverá sinalizar no MotorJogo que o jogador atual declarou UNO,
-     * protegendo-o de penalidades caso termine a rodada com apenas uma carta.
-     */
+     // Método callback para quando o usuário clicar no botão "Gritar UNO".
     public void tratarCliqueUno() {
         // Futuramente: Identifica o jogador atual e aciona a proteção
         // jogadorAtual.gritarUno();

@@ -16,15 +16,15 @@ public class CartaNumero extends Carta {
         return this.numero;
     }
 
-    /**
-     * Implementação obrigatória do método abstrato herdado da superclasse Carta.
-     * Como a classe Carta definiu este método como abstrato, CartaNumero NECESSARIAMENTE tem que prover uma implementação para ele.
-     * A redefinição deste método permite a mágica da ligação dinâmica (polimorfismo), onde a chamada será ligada dinamicamente à sua respectiva execução durante o jogo.
-     *
-     * Futuramente: A carta numérica padrão não possui um efeito especial no motor do jogo (como pular ou comprar cartas). O comportamento implementado aqui pode ser vazio ou apenas repassar o fluxo normal para o MotorJogo.
-     */
+     // Implementação obrigatória do método abstrato herdado da superclasse Carta.
     @Override
     public void aplicarEfeito(MotorJogo jogo) {
         jogo.avancarTurno();
     }
+
+     @Override
+     public String getSimbolo() {
+         // Converte o número inteiro para String e devolve para a tela
+         return String.valueOf(this.numero);
+     }
 }

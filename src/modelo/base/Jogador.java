@@ -41,6 +41,11 @@ public class Jogador {
         this.disseUno = true;
     }
 
+    // * Método para adicionar uma carta comprada ou recebida à mão do jogador.
+    public String getNome() {
+        return this.nome = nome;
+    }
+
      // * Método para aplicar penalidades (ex: não disse UNO ou sofreu um +2/+4).
     public void penalizar(List<Carta> cartasCompradas) {
         for (Carta c : cartasCompradas) {

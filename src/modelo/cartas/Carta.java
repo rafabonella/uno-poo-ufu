@@ -20,4 +20,7 @@ public abstract class Carta {
 
      // * Método abstrato
     public abstract void aplicarEfeito(MotorJogo jogo);
+
+    // * Método abstrato para a interface gráfica ler o texto da carta
+    public abstract String getSimbolo();
 }

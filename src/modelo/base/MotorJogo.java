@@ -159,11 +159,15 @@ public class MotorJogo {
      // Método acionado pelo efeito da carta de ação "Inverter".
     public void reverterSentido() {
         this.sentidoHorario = !this.sentidoHorario;     // inverte o booleano
-        this.avancarTurno();
+        if (jogadores.size() == 2) {                    // pelas regras: caso tenha apenas 2 jogadores
+            this.avancarTurno();
+            this.avancarTurno();
+        } else {
+            this.avancarTurno();
+        }
     }
 
      // Método acionado pelo efeito das cartas "Pular", "+2" e "+4".
-
     public void pularProximo() {
         avancarTurno();     // avanca o proprio turno
         avancarTurno();     // avanca o turno do proximo
@@ -227,4 +231,8 @@ public class MotorJogo {
         }
         return cartasCompradas;
     }
+     // Adicione este método dentro da classe MotorJogo.java
+     public Baralho getBaralhoAtual() {
+         return this.baralho;
+     }
 }

@@ -1,7 +1,9 @@
 package modelo.baralhos;
 
+import modelo.base.Cor;
 import modelo.cartas.Carta;
 
+import java.awt.*;
 import java.util.Collections;
 import java.util.List;
 import java.util.ArrayList;
@@ -31,5 +33,17 @@ public abstract class Baralho {
     public void reabastecer(List<Carta> cartasDescartadas) {
         this.cartas.addAll(cartasDescartadas);
         this.embaralhar();
+    }
+    // Metodo para definir como as cores devem ser traduzidas graficamente
+    public Color traduzirCorVisual(Cor corJogo) {
+        if (corJogo == null) return Color.WHITE;
+        switch (corJogo) {
+            case VERMELHO: return new Color(255, 51, 51);
+            case AZUL: return new Color(51, 153, 255);
+            case VERDE: return new Color(0, 204, 0);
+            case AMARELO: return new Color(255, 204, 0);
+            case ESPECIAL: return Color.BLACK;
+            default: return Color.WHITE;
+        }
     }
 }

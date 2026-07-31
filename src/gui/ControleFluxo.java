@@ -54,6 +54,7 @@ public class ControleFluxo {
 
             // Atualiza a mesa. Como o motor já avançou o turno lá no aplicarEfeito(),
             // o getJogadorAtual() agora já é o PRÓXIMO jogador!
+            JOptionPane.showMessageDialog(null, "Fim do turno! Passe o computador para: " + jogo.getProximoJogador().getNome(), "Troca de turno", JOptionPane.WARNING_MESSAGE);
             gui.atualizarMesa(jogo.getJogadorAtual().getMao(), jogo.getCartaTopo());
 
         } catch (JogadaInvalidaException e) {
@@ -67,8 +68,13 @@ public class ControleFluxo {
         jogadorAtual.setDisseUno(false);
         Carta cartaComprada = jogo.comprarCarta(jogadorAtual);
 
+        if (cartaComprada == null) {
+            gui.mostrarErro("Não há cartas disponíveis no baralho nem no descarte para compra!");
+            return;
+        }
+
         // Se a carta comprada for válida, o jogador pode jogá-la imediatamente
-        if(cartaComprada != null && jogo.validarJogada(cartaComprada)) {
+            if(jogo.validarJogada(cartaComprada)) {
             int resposta = JOptionPane.showConfirmDialog(null,
                     "Você comprou uma carta válida. Deseja jogá-la imediatamente?",
                     "Jogada Válida", JOptionPane.YES_NO_OPTION);
@@ -81,6 +87,7 @@ public class ControleFluxo {
 
         // Caso contrário, avança o turno
         jogo.avancarTurno();
+        JOptionPane.showMessageDialog(null, "Fim do turno! Passe o computador para: " + jogo.getProximoJogador().getNome(), "Troca de turno", JOptionPane.WARNING_MESSAGE);
         gui.atualizarMesa(jogo.getJogadorAtual().getMao(), jogo.getCartaTopo());
     }
 
@@ -88,5 +95,10 @@ public class ControleFluxo {
     public void tratarCliqueUno() {
         Jogador jogadorAtual = jogo.getJogadorAtual();
         jogadorAtual.gritarUno();
+        JOptionPane.showMessageDialog(null, jogadorAtual.getNome() + " Gritou UNO!");
+    }
+    // Permite que a GUI consulte o baralho atual através do controle
+    public modelo.baralhos.Baralho getBaralhoAtual() {
+        return jogo.getBaralhoAtual();
     }
 }

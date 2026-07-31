@@ -67,10 +67,13 @@ public class InterfaceGraficaSwing extends JFrame {
          // Área da Mesa (centro)
          if (topo != null) {            // se tem uma carta topo na mesa, ou seja se o jogo ja comecou
              JButton btnTopo = new JButton(topo.getSimbolo());
-             btnTopo.setBackground(traduzirCor(topo.getCor()));
+             Color corVisualTopo = controle.getBaralhoAtual().traduzirCorVisual(topo.getCor());
+             btnTopo.setBackground(corVisualTopo);
              btnTopo.setOpaque(true);
              btnTopo.setBorderPainted(false);              // para mostrar as cores no macbook
              btnTopo.setPreferredSize(new Dimension(100, 150));
+             btnTopo.setForeground(Color.WHITE);           // para melhorar a legibilidade dos numeros no topo
+             btnTopo.setFont(new Font("Arial", Font.BOLD, 14));
              btnTopo.setEnabled(false);     // Carta da mesa não é clicável
              painelMesa.add(btnTopo);       // mostra a carta do topo na mesa
          }
@@ -82,10 +85,13 @@ public class InterfaceGraficaSwing extends JFrame {
          if (mao != null) {
              for (Carta c : mao) {
                  JButton btnCarta = new JButton(c.getSimbolo());
-                 btnCarta.setBackground(traduzirCor(c.getCor()));   // mostrar as cartas do jogador atual
+                 Color corVisualCarta = controle.getBaralhoAtual().traduzirCorVisual(c.getCor());
+                 btnCarta.setBackground(corVisualCarta);   // mostrar as cartas do jogador atual
                  btnCarta.setOpaque(true);
                  btnCarta.setBorderPainted(false);  // para mostrar as cores no macbook
                  btnCarta.setPreferredSize(new Dimension(80, 120));
+                 btnCarta.setForeground(Color.WHITE);           // para melhorar a legibilidade dos numeros em cores escuras
+                 btnCarta.setFont(new Font("Arial", Font.BOLD, 14));
 
                  btnCarta.addActionListener(e -> controle.tratarCliqueCarta(c));    // joga a respectiva carta
                  painelMao.add(btnCarta);
@@ -107,19 +113,6 @@ public class InterfaceGraficaSwing extends JFrame {
      // * Método para exibir mensagens de erro para o usuário (ex: jogada inválida).
     public void mostrarErro(String msg) {
         JOptionPane.showMessageDialog(this, "ERRO: " + msg);
-    }
-
-    // Método auxiliar para traduzir a cor do jogo para a cor da tela (Swing)
-    private Color traduzirCor(Cor corJogo) {
-        if (corJogo == null) return Color.WHITE;
-        switch (corJogo) {
-            case VERMELHO: return new Color(255, 51, 51); // vermelho mais suave
-            case AZUL: return new Color(51, 153, 255);    // azul mais claro
-            case VERDE: return new Color(0, 204, 0);      // verde vibrante
-            case AMARELO: return new Color(255, 204, 0);  // amarelo forte
-            case ESPECIAL: return Color.BLACK;            // coringas ficam pretos
-            default: return Color.WHITE;
-        }
     }
 
     // Método para exibir a janela de escolha de cores do Coringa

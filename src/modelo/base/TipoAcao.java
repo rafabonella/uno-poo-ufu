@@ -3,10 +3,10 @@ package modelo.base;
  // * Enumeração que define as acoes válidas
 
 public enum TipoAcao {
-    PULAR,
-    INVERTER,
-    COMPRA_2,
-    CORINGA,
-    CORINGA_MAIS_4,
+    PULAR,      // Valete
+    INVERTER,   // Dama
+    COMPRA_2,   // Rei
+    CORINGA,    // Joker preto
+    CORINGA_MAIS_4, // Joker vermelho
     NENHUMA
 }

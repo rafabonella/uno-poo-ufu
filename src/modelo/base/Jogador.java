@@ -3,6 +3,7 @@ package modelo.base;
 import modelo.cartas.Carta;
 import java.util.List;
 import java.util.ArrayList;
+
 // * Classe que representa a entidade Jogador.
 public class Jogador {
     private String nome;

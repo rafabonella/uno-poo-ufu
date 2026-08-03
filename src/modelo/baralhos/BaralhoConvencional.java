@@ -1,33 +1,38 @@
 package modelo.baralhos;
 
-/**
- * Classe que representa a simulação do jogo UNO utilizando um baralho comum de 52 cartas.
- * Ao utilizar "extends Baralho", esta subclasse herda as características (como a lista de cartas)
- * e os métodos concretos (como embaralhar) da superclasse[cite: 7].
- */
+import modelo.base.Cor;
+import modelo.base.TipoAcao;
+import modelo.cartas.CartaAcao;
+import modelo.cartas.CartaNumero;
+
+// UNO utilizando um baralho comum de 54 cartas (2 Coringas)
 public class BaralhoConvencional extends Baralho {
 
-    /**
-     * Construtor da classe BaralhoConvencional.
-     * Futuramente: Deve chamar a inicialização do baralho para que as cartas sejam
-     * criadas assim que o objeto for instanciado.
-     */
+    // Chama o metodo de inicialização para criar as cartas assim que um jogo for instanciado
     public BaralhoConvencional() {
-        super(); // Chama o construtor da superclasse para inicializar a lista de cartas[cite: 7]
+        super();
+        inicializarBaralho();
     }
 
-    /**
-     * Implementação obrigatória do método abstrato definido na classe mãe[cite: 8].
-     * Como a classe Baralho definiu este método como abstrato, o BaralhoConvencional
-     * NECESSARIAMENTE tem que prover uma implementação para ele[cite: 8].
-     *
-     * Futuramente: Aqui você deve programar o mapeamento definido no enunciado.
-     * Deverá instanciar objetos do tipo CartaNumero e CartaAcao usando naipes como cores
-     * (ex: Copas = Vermelho) e figuras como ações (ex: Valete = Pular), adicionando-os
-     * à lista herdada 'cartas'.
-     */
     @Override
     protected void inicializarBaralho() {
+        Cor[] naipes = {Cor.VERMELHO, Cor.AMARELO, Cor.VERDE, Cor.AZUL}; // Copas, Ouros, Paus e Espada
 
+        // Adicionando as cartas de cada naipe ao baralho
+        for (Cor naipe : naipes) {
+            // de 1 a 10 (Ás a 10)
+            for (int i = 1; i <= 10; i++) {
+                this.cartas.add(new CartaNumero(naipe, i));
+            }
+
+            // de figuras
+            this.cartas.add(new CartaAcao(naipe, TipoAcao.PULAR)); // Valete
+            this.cartas.add(new CartaAcao(naipe, TipoAcao.INVERTER)); // Dama
+            this.cartas.add(new CartaAcao(naipe, TipoAcao.COMPRA_2)); // Rei
+        }
+
+        // Jokers
+        this.cartas.add(new CartaAcao(Cor.ESPECIAL, TipoAcao.CORINGA)); // Joker preto
+        this.cartas.add(new CartaAcao(Cor.ESPECIAL, TipoAcao.CORINGA_MAIS_4)); // Joker Vermelho
     }
 }

@@ -18,13 +18,13 @@ public class CartaAcao extends Carta {
 
      // * Método para deixar público a acao da carta.
     public TipoAcao getAcao() {
-        return this.acao = acao;
+        return this.acao;
     }
 
     /**
-     * Implementação obrigatória do método abstrato herdado da classe Carta[cite: 8].
+     * Implementação obrigatória do método abstrato herdado da classe Carta.
      * Esta classe redefinirá (Override) o método para fornecer o seu comportamento específico,
-     * o que permite a mágica da ligação dinâmica (polimorfismo) em tempo de execução[cite: 7].
+     * o que permite a mágica da ligação dinâmica (polimorfismo) em tempo de execução.
      *
      * Futuramente: Deve conter uma estrutura condicional (como um 'switch' no 'getAcao()')
      * para chamar o método correspondente no MotorJogo (ex: jogo.pularProximo(), jogo.reverterSentido()).
@@ -52,7 +52,7 @@ public class CartaAcao extends Carta {
                 break;
             case CORINGA_MAIS_4:
                 Jogador alvo4 = jogo.getProximoJogador();
-                List<Carta> comprarCartas4 = jogo.entregarCartas(2);     // NAO ENTENDI NADAAAAA
+                List<Carta> comprarCartas4 = jogo.entregarCartas(4);     // NAO ENTENDI NADAAAAA
                 alvo4.penalizar(comprarCartas4);
                 jogo.pularProximo();
                 break;

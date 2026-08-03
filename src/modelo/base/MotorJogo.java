@@ -11,8 +11,8 @@ import java.util.List;
  */
 public class MotorJogo {
 
-    // O uso de modificadores private garante o encapsulamento, forçando o acesso a essas variáveis exclusivamente por meio dos métodos da própria classe[cite: 6].
-    // A utilização de polimorfismo paramétrico (Generics) garante em tempo de compilação que as listas só aceitarão os tipos definidos, aumentando a segurança[cite: 11].
+    // O uso de modificadores private garante o encapsulamento, forçando o acesso a essas variáveis exclusivamente por meio dos métodos da própria classe.
+    // A utilização de polimorfismo paramétrico (Generics) garante em tempo de compilação que as listas só aceitarão os tipos definidos, aumentando a segurança.
     private List<Jogador> jogadores;
     private Baralho baralho;
     private List<Carta> pilhaDescarte;
@@ -48,7 +48,7 @@ public class MotorJogo {
 
     /**
      * Método que executa a ação de descartar uma carta da mão do jogador.
-     * Utiliza a cláusula 'throws' na assinatura para alertar que este método pode lançar uma exceção específica da regra de negócio, delegando o tratamento (o bloco try-catch) para quem chamou o método (o ControleFluxo)[cite: 10].
+     * Utiliza a cláusula 'throws' na assinatura para alertar que este método pode lançar uma exceção específica da regra de negócio, delegando o tratamento (o bloco try-catch) para quem chamou o método (o ControleFluxo).
      * Futuramente: Deve invocar validarJogada(). Se for inválida, lança a exceção utilizando 'throw new'.
      * Se for válida, remove a carta da mão do jogador, coloca-a na pilha de descarte, aplica o efeito da carta e avança o turno.
      */
@@ -119,7 +119,7 @@ public class MotorJogo {
                 proximoJogador = jogadores.size() - 1;          // o proximo jogador é o ultimo da lista de jogadores
             }
         }
-        return proximoJogador;
+        return proximoJogador; // ERRO: A função fala que vai retornar Jogador, mas ta retornando int.D
     }
 
     // * Método para aplicar a penalidade no jogador.

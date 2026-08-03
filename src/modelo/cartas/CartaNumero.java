@@ -17,9 +17,9 @@ public class CartaNumero extends Carta {
     }
 
     /**
-     * Implementação obrigatória do método abstrato herdado da superclasse Carta[cite: 8].
-     * Como a classe Carta definiu este método como abstrato, CartaNumero NECESSARIAMENTE tem que prover uma implementação para ele[cite: 8].
-     * A redefinição deste método permite a mágica da ligação dinâmica (polimorfismo), onde a chamada será ligada dinamicamente à sua respectiva execução durante o jogo[cite: 7].
+     * Implementação obrigatória do método abstrato herdado da superclasse Carta.
+     * Como a classe Carta definiu este método como abstrato, CartaNumero NECESSARIAMENTE tem que prover uma implementação para ele.
+     * A redefinição deste método permite a mágica da ligação dinâmica (polimorfismo), onde a chamada será ligada dinamicamente à sua respectiva execução durante o jogo.
      *
      * Futuramente: A carta numérica padrão não possui um efeito especial no motor do jogo (como pular ou comprar cartas). O comportamento implementado aqui pode ser vazio ou apenas repassar o fluxo normal para o MotorJogo.
      */

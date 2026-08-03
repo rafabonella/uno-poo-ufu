@@ -1,54 +1,54 @@
 package gui;
 
+import excecoes.JogadaInvalidaException;
 import modelo.base.MotorJogo;
 import modelo.cartas.Carta;
 
-/**
- * Classe responsável por gerenciar os eventos (listeners) da interface gráfica[cite: 9].
- * Atua centralizando o mecanismo de "callbacks", onde os métodos desta classe
- * serão chamados pelo sistema quando um evento for gerado na interface[cite: 9].
- */
-public class ControleFluxo {
+import java.sql.SQLOutput;
 
+// Classe responsável por gerenciar os eventos (listeners) da interface gráfica
+public class ControleFluxo {
     private MotorJogo jogo;
     private InterfaceGraficaSwing gui;
 
-    /**
-     * Construtor da classe.
-     * Serve para conectar a interface visual (GUI) às regras de negócio (MotorJogo).
-     * Futuramente: Deve inicializar as variáveis para que o controle possa enviar
-     * comandos para o jogo e solicitar atualizações na tela.
-     */
     public ControleFluxo(MotorJogo jogo, InterfaceGraficaSwing gui) {
         this.jogo = jogo;
         this.gui = gui;
     }
 
-    /**
-     * Método callback para quando o usuário clicar em uma carta da sua mão
-     * Futuramente: Deverá repassar a carta 'c' para o método validarJogada() do MotorJogo.
-     * Se a jogada for válida, remove a carta da mão, aplica seu efeito e solicita à GUI
-     * que atualize a mesa. Se for inválida, solicita à GUI que mostre uma mensagem de erro.
-     */
+    // Metodo para quando o usuário clicar em uma carta da sua mão
     public void tratarCliqueCarta(Carta c) {
+        try{
+            // Tenta jogar a carta
+            jogo.jogarCarta(null, c); // ATUALIZAR NULL PARA O JOGADOR DEPOIS
 
+            // Jogada bem sucedida, atualiza a mesa
+            gui.atualizarMesa();
+
+        } catch (JogadaInvalidaException e){
+
+            // Captura a exceção específica e exibe na interface
+            gui.mostrarErro(e.getMessage());
+        }
     }
 
-    /**
-     * Método callback para quando o usuário clicar no botão ou na pilha de comprar cartas
-     * Futuramente: Deverá acionar o método comprarCarta() do MotorJogo para o jogador da rodada,
-     * avançar o turno e solicitar à GUI que redesenhe a tela com a nova mão do jogador.
-     */
+    // Metodo para quando o usuário clicar no botão ou na pilha de comprar cartas
     public void tratarCliqueCompra() {
+        // Joga a ação para o motorJogo
+        jogo.comprarCarta(null); // ATUALIZAR JOGADOR DEPOIS
 
+        // Atualiza a tela com a nova mão do jogador
+        gui.atualizarMesa();
     }
 
     /**
-     * Método callback para quando o usuário clicar no botão "Gritar UNO"[cite: 9].
+     * Método callback para quando o usuário clicar no botão "Gritar UNO".
      * Futuramente: Deverá sinalizar no MotorJogo que o jogador atual declarou UNO,
      * protegendo-o de penalidades caso termine a rodada com apenas uma carta.
      */
     public void tratarCliqueUno() {
-
+        // Futuramente: Identifica o jogador atual e aciona a proteção
+        // jogadorAtual.gritarUno();
+        System.out.println("Gritou UNO!");
     }
 }

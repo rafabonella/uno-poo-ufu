@@ -11,7 +11,7 @@ public class CartaNumero extends Carta {
         this.numero = numero;
     }
 
-     // * Método para deixar público o número da carta.
+     // Metodo para deixar público o número da carta.
     public int getNumero() {
         return this.numero;
     }

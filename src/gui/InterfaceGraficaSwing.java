@@ -4,12 +4,11 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JButton;
 
-/**
- * Classe responsável pela interface visual do jogo UNO, estendendo JFrame para criar a janela principal
- */
+//Classe responsável pela interface visual do jogo UNO, estendendo JFrame para criar a janela principal
+
 public class InterfaceGraficaSwing extends JFrame {
 
-    // Componentes básicos (Widgets) da interface gráfica[cite: 9]
+    // Componentes
     private JPanel painelMesa;
     private JPanel painelMao;
     private JButton btnComprar;
@@ -18,7 +17,7 @@ public class InterfaceGraficaSwing extends JFrame {
 
     /**
      * Construtor da interface.
-     * Futuramente: Deve instanciar os componentes, configurar o tamanho da janela e definir a operação padrão de fechamento (EXIT_ON_CLOSE)[cite: 9].
+     * Futuramente: Deve instanciar os componentes, configurar o tamanho da janela e definir a operação padrão de fechamento (EXIT_ON_CLOSE).
      */
     public InterfaceGraficaSwing(ControleFluxo controle) {
         this.controle = controle;
@@ -32,12 +31,14 @@ public class InterfaceGraficaSwing extends JFrame {
 
     }
 
-    /**
-     * Método para configurar o mecanismo de callbacks (listeners) dos botões[cite: 9].
-     * Futuramente: Deve utilizar expressões Lambda (ex: e -> controle.tratarCliqueCompra()) para registrar os eventos de forma concisa e enviar a ação ao ControleFluxo[cite: 9].
-     */
+    // Metodo para configurar o mecanismo de listeners dos botões
     private void configurarEventos() {
 
+        // Registra o evento para o botão de comprar carta
+        btnComprar.addActionListener(e -> controle.tratarCliqueCompra());
+
+        // Registra o evento para o botão de declarar UNO
+        btnUno.addActionListener(e -> controle.tratarCliqueUno());
     }
 
     /**

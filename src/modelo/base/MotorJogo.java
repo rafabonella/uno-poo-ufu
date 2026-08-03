@@ -1,7 +1,8 @@
 package modelo.base;
 
 import modelo.baralhos.Baralho;
-import modelo.cartas.Carta;
+import modelo.cartas.*;
+import modelo.base.Cor;
 import excecoes.JogadaInvalidaException;
 
 import java.util.ArrayList;
@@ -37,31 +38,56 @@ public class MotorJogo {
 
     }
 
-    /**
-     * Método para verificar se a carta escolhida pode ser jogada na mesa.
-     * Futuramente: Deve comparar a cor ou o número/ação da carta 'c' com a carta
-     * retornada pelo método getCartaTopo(). Deve retornar true se a jogada for válida, ou false caso contrário.
-     */
+    // Metodo para verificar se a carta escolhida pode ser jogada na mesa
     public boolean validarJogada(Carta c) {
+        Carta topo = getCartaTopo();
+
+        // Se não houver carta no topo (início antes de virar a primeira), permite a jogada
+        if (topo == null) {
+            return true;
+        }
+
+        // Cores iguais ou a carta jogada é um Coringa (ESPECIAL) que ignora a cor da mesa
+        if(c.getCor() == topo.getCor() || c.getCor() == Cor.ESPECIAL) {
+            return true;
+        }
+
+        // Mesma numeração
+        if(c instanceof CartaNumero cNum && topo instanceof CartaNumero topoNum) {
+            return cNum.getNumero() == topoNum.getNumero();
+        }
+
+        // Mesma ação
+        if(c instanceof CartaAcao cAcao && topo instanceof CartaAcao topoAcao) {
+            return cAcao.getAcao() == topoAcao.getAcao();
+        }
+
         return false;
     }
 
-    /**
-     * Método que executa a ação de descartar uma carta da mão do jogador.
-     * Utiliza a cláusula 'throws' na assinatura para alertar que este método pode lançar uma exceção específica da regra de negócio, delegando o tratamento (o bloco try-catch) para quem chamou o método (o ControleFluxo).
-     * Futuramente: Deve invocar validarJogada(). Se for inválida, lança a exceção utilizando 'throw new'.
-     * Se for válida, remove a carta da mão do jogador, coloca-a na pilha de descarte, aplica o efeito da carta e avança o turno.
-     */
+    // Metodo que executa a ação de descartar uma carta da mão do jogador
     public void jogarCarta(Jogador j, Carta c) throws JogadaInvalidaException {
 
+        if(!validarJogada(c)) {
+            throw new JogadaInvalidaException("Jogada inválida! Jogue uma carta de mesma cor ou número/ação que a do topo.");
+        }
+
+        // Jogada válida: tira do jogador e joga na pilha de descarte, aplicando o seu devido efeito
+        j.removerCarta(c);
+        this.pilhaDescarte.add(c);
+
+        c.aplicarEfeito(this);
     }
 
-    /**
-     * Método para que o jogador compre uma carta do baralho.
-     * Futuramente: Deve retirar a carta do topo do baralho e adicioná-la à mão do jogador, avançando o turno em seguida (se a regra assim definir).
-     */
+    // Metodo para que o jogador compre uma carta do baralho
     public void comprarCarta(Jogador j) {
+        Carta comprada = this.baralho.comprarCartaBaralho();
 
+        if(comprada != null) {
+            j.adicionarCarta(comprada);
+        }
+
+        // O metodo avancarTurno() será conectado aqui após finalizar a Parte A da frente 3.
     }
 
     /**
@@ -89,11 +115,11 @@ public class MotorJogo {
 
     }
 
-    /**
-     * Método acessor para descobrir qual é a carta que está atualmente no topo da mesa.
-     * Futuramente: Deve retornar o último elemento adicionado na lista 'pilhaDescarte'.
-     */
+    // Metodo para ver qual é a carta que está atualmente no topo da mesa
     public Carta getCartaTopo() {
+        if(this.pilhaDescarte != null && !this.pilhaDescarte.isEmpty()) {
+            return this.pilhaDescarte.get(this.pilhaDescarte.size() - 1);
+        }
         return null;
     }
 
@@ -106,7 +132,7 @@ public class MotorJogo {
     }
 
     // * Método para verificar o indice do proximo jogador.
-    public Jogador getProximoJogador() {
+        public Jogador getProximoJogador() {
         int proximoJogador;
         if (sentidoHorario == true) {               // se o sentido for horario
             proximoJogador = indiceJogadorAtual + 1;            // o indice do proximo jogador sera o atual + 1
@@ -119,14 +145,14 @@ public class MotorJogo {
                 proximoJogador = jogadores.size() - 1;          // o proximo jogador é o ultimo da lista de jogadores
             }
         }
-        return proximoJogador; // ERRO: A função fala que vai retornar Jogador, mas ta retornando int.D
+        return proximoJogador; // ERRO: A função fala que vai retornar Jogador, mas ta retornando int.
     }
 
     // * Método para aplicar a penalidade no jogador.
     public List<Carta> entregarCartas(int quantidade) {      // quantidade: +2 ou +4
         List<Carta> cartasCompradas = new ArrayList<>();
         for (int i = 0; i < quantidade + 1; i++) {
-            Carta c = baralho.comprarCarta();          // cada vez que o for roda, compra uma carta do baralho e chama de c
+            Carta c = baralho.comprarCartaBaralho();          // cada vez que o for roda, compra uma carta do baralho e chama de c
             cartasCompradas.add(c);                         // adiciona a carta c pra lista de cartas compradas
         }
         return cartasCompradas;

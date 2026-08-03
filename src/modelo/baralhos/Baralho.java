@@ -20,7 +20,7 @@ public abstract class Baralho {
         Collections.shuffle(this.cartas);
     }
 
-    public Carta comprarCarta() {
+    public Carta comprarCartaBaralho() {
         if(!this.cartas.isEmpty()) {
             return this.cartas.remove(0); // Remove e retorna a carta do topo
         }

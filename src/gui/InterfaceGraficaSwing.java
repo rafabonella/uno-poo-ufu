@@ -28,22 +28,23 @@ public class InterfaceGraficaSwing extends JFrame {
         setLayout(new BorderLayout());
     }
 
-     // Método para desenhar e organizar a tela inicial.
+     // Metodo para desenhar e organizar a tela inicial.
     public void desenharTela() {
         painelMesa = new JPanel();
         painelMao = new JPanel();
+
         painelMesa.setBackground(new Color(34, 139, 34));
         painelMao.setBackground(new Color(34, 139, 34));
-        painelMesa.setLayout(new FlowLayout());
-        painelMao.setLayout(new FlowLayout());
+
+        painelMesa.setLayout(new FlowLayout(FlowLayout.CENTER, 20, 20));
+        painelMao.setLayout(new FlowLayout(FlowLayout.CENTER, 10, 10));
+
+        setLayout(new BorderLayout());
         add(painelMesa, BorderLayout.CENTER);
         add(painelMao, BorderLayout.SOUTH);
 
         btnComprar = new JButton("Comprar carta");
         btnUno = new JButton("UNO!");
-
-        painelMesa.add(btnComprar);
-        painelMao.add(btnUno);
 
         configurarEventos();
     }
@@ -58,30 +59,42 @@ public class InterfaceGraficaSwing extends JFrame {
         btnUno.addActionListener(e -> controle.tratarCliqueUno());
     }
 
-     // Método para atualizar a visualização das cartas após uma jogada.
+     // Metodo para atualizar a visualização das cartas após uma jogada.
      public void atualizarMesa(List<Carta> mao, Carta topo) {
          painelMesa.removeAll();
          painelMao.removeAll();         // limpa o que estava na rodada anterior
 
+         // Área da Mesa (centro)
          if (topo != null) {            // se tem uma carta topo na mesa, ou seja se o jogo ja comecou
              JButton btnTopo = new JButton(topo.getSimbolo());
              btnTopo.setBackground(traduzirCor(topo.getCor()));
              btnTopo.setOpaque(true);
              btnTopo.setBorderPainted(false);              // para mostrar as cores no macbook
-             painelMesa.add(btnTopo);           // mostra a carta do topo na mesa
+             btnTopo.setPreferredSize(new Dimension(100, 150));
+             btnTopo.setEnabled(false);     // Carta da mesa não é clicável
+             painelMesa.add(btnTopo);       // mostra a carta do topo na mesa
          }
+
+         btnComprar.setPreferredSize(new Dimension(120, 50));
          painelMesa.add(btnComprar);        // coloca o botao de comprar na mesa
+
+         // Área da Mão (sul)
          if (mao != null) {
              for (Carta c : mao) {
                  JButton btnCarta = new JButton(c.getSimbolo());
-                 btnCarta.setBackground(traduzirCor(c.getCor()));           // mostrar as cartas do jogador atual
+                 btnCarta.setBackground(traduzirCor(c.getCor()));   // mostrar as cartas do jogador atual
                  btnCarta.setOpaque(true);
-                 btnCarta.setBorderPainted(false);              // para mostrar as cores no macbook
-                 btnCarta.addActionListener(e -> controle.tratarCliqueCarta(c));            // joga a respectiva carta
+                 btnCarta.setBorderPainted(false);  // para mostrar as cores no macbook
+                 btnCarta.setPreferredSize(new Dimension(80, 120));
+
+                 btnCarta.addActionListener(e -> controle.tratarCliqueCarta(c));    // joga a respectiva carta
                  painelMao.add(btnCarta);
              }
          }
+
+         btnUno.setPreferredSize(new Dimension(80, 50));
          painelMao.add(btnUno);                 // coloca o botao de uno na mao do jogador
+
          revalidate();                          // redesenha a janela
          repaint();
      }

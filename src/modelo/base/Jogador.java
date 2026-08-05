@@ -19,6 +19,10 @@ public class Jogador {
      // * Método para adicionar uma carta comprada ou recebida à mão do jogador.
     public void adicionarCarta(Carta c) {
         mao.add(c);
+
+        if (mao.size() != 1) {
+            this.disseUno = false;
+        }
     }
 
      // * Método para remover uma carta específica da mão do jogador após um descarte válido.
@@ -43,13 +47,25 @@ public class Jogador {
 
     // * Método para adicionar uma carta comprada ou recebida à mão do jogador.
     public String getNome() {
-        return this.nome = nome;
+        return this.nome;
     }
 
      // * Método para aplicar penalidades (ex: não disse UNO ou sofreu um +2/+4).
     public void penalizar(List<Carta> cartasCompradas) {
         for (Carta c : cartasCompradas) {
             mao.add(c);
+
+            if (mao.size() != 1) {
+                this.disseUno = false;
+            }
         }
+    }
+
+    public boolean getDisseUno() {
+        return this.disseUno;
+    }
+
+    public void setDisseUno(boolean status) {
+        this.disseUno = status;
     }
 }

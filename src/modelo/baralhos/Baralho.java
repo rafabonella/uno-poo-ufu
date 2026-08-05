@@ -26,4 +26,10 @@ public abstract class Baralho {
         }
         return null; // Retorna null caso o baralho acabe
     }
+
+    // Metodo para receber a pilha de descarte de volta quando a pilha de compra acabar
+    public void reabastecer(List<Carta> cartasDescartadas) {
+        this.cartas.addAll(cartasDescartadas);
+        this.embaralhar();
+    }
 }

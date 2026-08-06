@@ -1,5 +1,6 @@
 package gui;
 
+import modelo.baralhos.BaralhoConvencional;
 import modelo.base.Cor;
 import modelo.cartas.Carta;
 
@@ -18,6 +19,7 @@ public class InterfaceGraficaSwing extends JFrame {
     private JButton btnComprar;
     private JButton btnUno;
     private ControleFluxo controle;
+    private JLabel lblStatus;
 
      // Construtor da interface.
     public InterfaceGraficaSwing(ControleFluxo controle) {
@@ -42,6 +44,14 @@ public class InterfaceGraficaSwing extends JFrame {
         setLayout(new BorderLayout());
         add(painelMesa, BorderLayout.CENTER);
         add(painelMao, BorderLayout.SOUTH);
+
+        lblStatus = new JLabel("Iniciando partida...", SwingConstants.CENTER);
+        lblStatus.setFont(new Font("Arial", Font.BOLD, 18));
+        lblStatus.setForeground(Color.BLACK);
+        lblStatus.setOpaque(true);
+        lblStatus.setBackground(new Color(34, 139, 34)); // Fundo verde
+        lblStatus.setBorder(BorderFactory.createEmptyBorder(10, 0, 10, 0)); // Espaçamento
+        add(lblStatus, BorderLayout.NORTH); // Adiciona no topo da tela
 
         btnComprar = new JButton("Comprar carta");
         btnUno = new JButton("UNO!");
@@ -72,9 +82,11 @@ public class InterfaceGraficaSwing extends JFrame {
              btnTopo.setOpaque(true);
              btnTopo.setBorderPainted(false);              // para mostrar as cores no macbook
              btnTopo.setPreferredSize(new Dimension(100, 150));
-             btnTopo.setForeground(Color.WHITE);           // para melhorar a legibilidade dos numeros no topo
+
+             Color corFonteTopo = controle.getBaralhoAtual().traduzirCorFonte(topo.getCor());
+             btnTopo.setForeground(corFonteTopo);
+
              btnTopo.setFont(new Font("Arial", Font.BOLD, 14));
-             btnTopo.setEnabled(false);     // Carta da mesa não é clicável
              painelMesa.add(btnTopo);       // mostra a carta do topo na mesa
          }
 
@@ -90,7 +102,10 @@ public class InterfaceGraficaSwing extends JFrame {
                  btnCarta.setOpaque(true);
                  btnCarta.setBorderPainted(false);  // para mostrar as cores no macbook
                  btnCarta.setPreferredSize(new Dimension(80, 120));
-                 btnCarta.setForeground(Color.WHITE);           // para melhorar a legibilidade dos numeros em cores escuras
+
+                 Color corFonteCarta = controle.getBaralhoAtual().traduzirCorFonte(c.getCor());
+                 btnCarta.setForeground(corFonteCarta);
+
                  btnCarta.setFont(new Font("Arial", Font.BOLD, 14));
 
                  btnCarta.addActionListener(e -> controle.tratarCliqueCarta(c));    // joga a respectiva carta
@@ -105,33 +120,47 @@ public class InterfaceGraficaSwing extends JFrame {
          repaint();
      }
 
-     // Método para exibir o nome do vencedor.
+     // Metodo para exibir o nome do vencedor.
     public void exibirVencedor(String nome) {
         JOptionPane.showMessageDialog(this, "O VENCEDOR É: " + nome);
     }
 
-     // * Método para exibir mensagens de erro para o usuário (ex: jogada inválida).
+     // Metodo para exibir mensagens de erro para o usuário (ex: jogada inválida).
     public void mostrarErro(String msg) {
         JOptionPane.showMessageDialog(this, "ERRO: " + msg);
     }
 
-    // Método para exibir a janela de escolha de cores do Coringa
+    // Metodo para exibir a janela de escolha de cores do Coringa adaptada ao baralho
     public Cor escolherCorCoringa() {
-        String[] opcoes = {"Vermelho", "Azul", "Verde", "Amarelo"};
-        int escolha = JOptionPane.showOptionDialog(this,        // impede que o jogador clique na mesa enquanto escolhe a cor
-                "Escolha a nova cor:",          // mensagem
-                "Coringa",                      // titulo
-                JOptionPane.DEFAULT_OPTION,     // inclui os botoes cores
-                JOptionPane.QUESTION_MESSAGE,   // icone que aparece do lado do texto
-                null,                           // icone que aparece no lugar do icone do sistema
-                opcoes,                         // array de string cores vira um botao clicavel
-                opcoes[0]);                     // default sendo 0, que no caso eh vermelho
-        switch (escolha) {
-            case 0: return Cor.VERMELHO;
-            case 1: return Cor.AZUL;
-            case 2: return Cor.VERDE;
-            case 3: return Cor.AMARELO;
-            default: return Cor.VERMELHO; // cor padrao caso o jogador feche a janela
+        boolean isConvencional = controle.getBaralhoAtual() instanceof BaralhoConvencional;
+
+        String[] opcoes;
+        if (isConvencional) {
+            // Mapeamento: 0=Copas, 1=Espadas, 2=Paus, 3=Ouros
+            opcoes = new String[]{"♥ Copas", "♠ Espadas", "♣ Paus", "♦ Ouros"};
+        } else {
+            opcoes = new String[]{"Vermelho", "Azul", "Verde", "Amarelo"};
         }
+
+        int escolha = JOptionPane.showOptionDialog(this,
+                "Escolha o novo naipe/cor:",
+                "Coringa",
+                JOptionPane.DEFAULT_OPTION,
+                JOptionPane.QUESTION_MESSAGE,
+                null,
+                opcoes,
+                opcoes[0]); // default: vermelho/copas
+
+        switch (escolha) {
+            case 0: return Cor.VERMELHO; // Copas
+            case 1: return Cor.AZUL;     // Espadas
+            case 2: return Cor.VERDE;    // Paus
+            case 3: return Cor.AMARELO;  // Ouros
+            default: return Cor.VERMELHO;
+        }
+    }
+
+    public void atualizarStatus(String mensagem) {
+        lblStatus.setText(mensagem);
     }
 }

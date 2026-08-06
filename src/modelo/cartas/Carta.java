@@ -10,17 +10,17 @@ public abstract class Carta {
         this.cor = cor;
     }
 
-     // * Método para deixar público a cor da carta.
+     // Metodo para deixar público a cor da carta.
     public Cor getCor() {
         return this.cor;
     }
 
-     // * Método para alterar a cor da carta
+     // Metodo para alterar a cor da carta
     public void setCor(Cor cor) { this.cor = cor; }
 
-     // * Método abstrato
+     // Metodo abstrato
     public abstract void aplicarEfeito(MotorJogo jogo);
 
-    // * Método abstrato para a interface gráfica ler o texto da carta
+    // Metodo abstrato para a interface gráfica ler o texto da carta
     public abstract String getSimbolo();
 }

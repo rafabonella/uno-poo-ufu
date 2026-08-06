@@ -79,12 +79,17 @@ public class MotorJogo {
             return true;
         }
 
-        // Cores iguais ou a carta jogada é um Coringa (ESPECIAL) que ignora a cor da mesa
-        if(c.getCor() == topo.getCor() || c.getCor() == Cor.ESPECIAL) {
+        // Coringa
+        if (c instanceof CartaAcao cAcao && (cAcao.getAcao() == TipoAcao.CORINGA || cAcao.getAcao() == TipoAcao.CORINGA_MAIS_4)) {
             return true;
         }
 
-        // Mesma numeração
+        // Mesma cor
+        if (c.getCor() == topo.getCor()) {
+            return true;
+        }
+
+        // Mesmo número
         if(c instanceof CartaNumero cNum && topo instanceof CartaNumero topoNum) {
             return cNum.getNumero() == topoNum.getNumero();
         }
@@ -151,12 +156,12 @@ public class MotorJogo {
         } else {                                   // se o sentido for anti-horario
             indiceJogadorAtual--;            // o indice do jogador anda pra tras
             if (indiceJogadorAtual < 0) {                           // se o indice do jogador for negativo, quer dizer que ja passou pelo primeiro jogador
-                indiceJogadorAtual= jogadores.size() - 1;          // o jogador é agora o ultimo da lista de jogadores
+                indiceJogadorAtual= jogadores.size() - 1;          // o jogador é agora o último da lista de jogadores
             }
         }
     }
 
-     // Método acionado pelo efeito da carta de ação "Inverter".
+     // Metodo acionado pelo efeito da carta de ação "Inverter".
     public void reverterSentido() {
         this.sentidoHorario = !this.sentidoHorario;     // inverte o booleano
         if (jogadores.size() == 2) {                    // pelas regras: caso tenha apenas 2 jogadores
@@ -167,7 +172,7 @@ public class MotorJogo {
         }
     }
 
-     // Método acionado pelo efeito das cartas "Pular", "+2" e "+4".
+     // Metodo acionado pelo efeito das cartas "Pular", "+2" e "+4".
     public void pularProximo() {
         avancarTurno();     // avanca o proprio turno
         avancarTurno();     // avanca o turno do proximo
@@ -179,16 +184,6 @@ public class MotorJogo {
             return this.pilhaDescarte.get(this.pilhaDescarte.size() - 1);
         }
         return null;
-    }
-
-     // Método para verificar a condição final da partida.
-    public boolean verificarVitoria() {
-        for(Jogador j : jogadores) {
-            if(j.getQuantidadeCartas() == 0) {
-                return true;
-            }
-        }
-        return false;
     }
 
      // Metodo para devolver o jogador atual para a interface gráfica

@@ -2,7 +2,7 @@ package modelo.cartas;
 
 import modelo.base.Cor;
 import modelo.base.MotorJogo;
- // * Classe que representa uma carta numérica convencional do jogo UNO.
+ // Classe que representa uma carta numérica convencional do jogo UNO.
 public class CartaNumero extends Carta {
     private int numero;     // private: só pode ser acessado pela própria classe
 
@@ -16,7 +16,7 @@ public class CartaNumero extends Carta {
         return this.numero;
     }
 
-     // Implementação obrigatória do método abstrato herdado da superclasse Carta.
+     // Implementação obrigatória do metodo abstrato herdado da superclasse Carta.
     @Override
     public void aplicarEfeito(MotorJogo jogo) {
         jogo.avancarTurno();

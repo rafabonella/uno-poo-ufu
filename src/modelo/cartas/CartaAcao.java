@@ -47,23 +47,21 @@ public class CartaAcao extends Carta {
                 alvo4.penalizar(comprarCartas4);                  // aplica as cartas na mao do alvo
                 jogo.pularProximo();
                 break;
-            case NENHUMA:
-                break;
         }
     }
 
-    // Implementação obrigatória do método abstrato herdado da superclasse Carta.
+    // Implementação obrigatória do metodo abstrato herdado da superclasse Carta.
     @Override
     public String getSimbolo() {
         switch (this.acao) {
             case PULAR:
-                return "Ø Pular";
+                return "Ø";
             case INVERTER:
-                return "⇄ Inverter";
+                return "⇄";
             case COMPRA_2:
                 return "+2";
             case CORINGA:
-                return "Coringa";
+                return "🃏";
             case CORINGA_MAIS_4:
                 return "+4";
             default:

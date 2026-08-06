@@ -7,6 +7,5 @@ public enum TipoAcao {
     INVERTER,   // Dama
     COMPRA_2,   // Rei
     CORINGA,    // Joker preto
-    CORINGA_MAIS_4, // Joker vermelho
-    NENHUMA
+    CORINGA_MAIS_4 // Joker vermelho
 }

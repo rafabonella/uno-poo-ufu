@@ -34,6 +34,7 @@ public abstract class Baralho {
         this.cartas.addAll(cartasDescartadas);
         this.embaralhar();
     }
+
     // Metodo para definir como as cores devem ser traduzidas graficamente
     public Color traduzirCorVisual(Cor corJogo) {
         if (corJogo == null) return Color.WHITE;
@@ -45,5 +46,9 @@ public abstract class Baralho {
             case ESPECIAL: return Color.BLACK;
             default: return Color.WHITE;
         }
+    }
+
+    public Color traduzirCorFonte(Cor corJogo) {
+        return Color.WHITE; // Padrão: texto branco sobre fundo colorido
     }
 }

@@ -7,7 +7,6 @@ import modelo.base.MotorJogo;
 import modelo.cartas.Carta;
 
 import javax.swing.*;
-import java.sql.SQLOutput;
 
 // Classe responsável por gerenciar os eventos (listeners) da interface gráfica
 public class ControleFluxo {
@@ -29,13 +28,13 @@ public class ControleFluxo {
             Jogador jogadorAtual = jogo.getJogadorAtual();
             Cor corOriginal = c.getCor();
 
-            jogo.jogarCarta(jogadorAtual, c);
-
-            // SE a carta jogada for um coringa, abre a tela para escolher a cor!
+            // Escolhe a cor do coringa antes de enviar a jogada para o Motor
             if (corOriginal == Cor.ESPECIAL) {
                 Cor novaCor = gui.escolherCorCoringa();
                 c.setCor(novaCor); // Muda a cor da carta que agora está no topo da mesa
             }
+
+            jogo.jogarCarta(jogadorAtual, c);
 
             // Se o jogador ficou com 1 carta e não clicou no botão antes, é punido
             if (jogadorAtual.getQuantidadeCartas() == 1) {
@@ -54,10 +53,14 @@ public class ControleFluxo {
 
             // Atualiza a mesa. Como o motor já avançou o turno lá no aplicarEfeito(),
             // o getJogadorAtual() agora já é o PRÓXIMO jogador!
-            JOptionPane.showMessageDialog(null, "Fim do turno! Passe o computador para: " + jogo.getProximoJogador().getNome(), "Troca de turno", JOptionPane.WARNING_MESSAGE);
+            gui.atualizarStatus("Vez de " + jogo.getJogadorAtual().getNome());
             gui.atualizarMesa(jogo.getJogadorAtual().getMao(), jogo.getCartaTopo());
 
         } catch (JogadaInvalidaException e) {
+            // Se a jogada for inválida por algum motivo externo, desfaz a escolha de cor na mão do jogador
+            if (c.getCor() != Cor.ESPECIAL && (c.getSimbolo().contains("Coringa") || c.getSimbolo().contains("Joker"))) {
+                c.setCor(Cor.ESPECIAL);
+            }
             gui.mostrarErro(e.getMessage());
         }
     }
@@ -66,15 +69,15 @@ public class ControleFluxo {
     public void tratarCliqueCompra() {
         Jogador jogadorAtual = jogo.getJogadorAtual();
         jogadorAtual.setDisseUno(false);
+
         Carta cartaComprada = jogo.comprarCarta(jogadorAtual);
 
+        // Verifica se não vieram cartas (baralho e descarte vazios)
         if (cartaComprada == null) {
-            gui.mostrarErro("Não há cartas disponíveis no baralho nem no descarte para compra!");
-            return;
-        }
+            gui.atualizarStatus("Baralho Vazio! Vez de " + jogo.getJogadorAtual().getNome() + " foi pulada.");
 
         // Se a carta comprada for válida, o jogador pode jogá-la imediatamente
-            if(jogo.validarJogada(cartaComprada)) {
+        } else if(jogo.validarJogada(cartaComprada)) {
             int resposta = JOptionPane.showConfirmDialog(null,
                     "Você comprou uma carta válida. Deseja jogá-la imediatamente?",
                     "Jogada Válida", JOptionPane.YES_NO_OPTION);
@@ -87,7 +90,7 @@ public class ControleFluxo {
 
         // Caso contrário, avança o turno
         jogo.avancarTurno();
-        JOptionPane.showMessageDialog(null, "Fim do turno! Passe o computador para: " + jogo.getProximoJogador().getNome(), "Troca de turno", JOptionPane.WARNING_MESSAGE);
+        gui.atualizarStatus("Vez de " + jogo.getJogadorAtual().getNome());
         gui.atualizarMesa(jogo.getJogadorAtual().getMao(), jogo.getCartaTopo());
     }
 
@@ -95,7 +98,7 @@ public class ControleFluxo {
     public void tratarCliqueUno() {
         Jogador jogadorAtual = jogo.getJogadorAtual();
         jogadorAtual.gritarUno();
-        JOptionPane.showMessageDialog(null, jogadorAtual.getNome() + " Gritou UNO!");
+        gui.atualizarStatus(jogadorAtual.getNome() + " gritou UNO!");
     }
     // Permite que a GUI consulte o baralho atual através do controle
     public modelo.baralhos.Baralho getBaralhoAtual() {

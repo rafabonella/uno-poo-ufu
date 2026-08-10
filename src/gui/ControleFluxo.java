@@ -36,7 +36,7 @@ public class ControleFluxo {
 
             jogo.jogarCarta(jogadorAtual, c);
 
-            // Se o jogador ficou com 1 carta e não clicou no botão antes, é punido
+            // Se o jogador ficou com 1 carta e não clicou no botão UNO antes, é punido
             if (jogadorAtual.getQuantidadeCartas() == 1) {
                 if (!jogadorAtual.getDisseUno()) {
                     JOptionPane.showMessageDialog(null, "Você não gritou UNO! Punição: +2 cartas.");
@@ -58,8 +58,10 @@ public class ControleFluxo {
 
         } catch (JogadaInvalidaException e) {
             // Se a jogada for inválida por algum motivo externo, desfaz a escolha de cor na mão do jogador
-            if (c.getCor() != Cor.ESPECIAL && (c.getSimbolo().contains("Coringa") || c.getSimbolo().contains("Joker"))) {
-                c.setCor(Cor.ESPECIAL);
+            if (c.getCor() != Cor.ESPECIAL && c instanceof modelo.cartas.CartaAcao cAcao) {
+                if (cAcao.getAcao() == modelo.base.TipoAcao.CORINGA || cAcao.getAcao() == modelo.base.TipoAcao.CORINGA_MAIS_4) {
+                    c.setCor(Cor.ESPECIAL);
+                }
             }
             gui.mostrarErro(e.getMessage());
         }
@@ -74,8 +76,7 @@ public class ControleFluxo {
 
         // Verifica se não vieram cartas (baralho e descarte vazios)
         if (cartaComprada == null) {
-            gui.atualizarStatus("Baralho Vazio! Vez de " + jogo.getJogadorAtual().getNome() + " foi pulada.");
-
+            JOptionPane.showMessageDialog(null, "Baralho Vazio! Vez de " + jogo.getJogadorAtual().getNome() + " foi pulada.");
         // Se a carta comprada for válida, o jogador pode jogá-la imediatamente
         } else if(jogo.validarJogada(cartaComprada)) {
             int resposta = JOptionPane.showConfirmDialog(null,
